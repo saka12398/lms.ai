@@ -169,6 +169,10 @@ body{
   padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;
   font-family:'Sora',sans-serif;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-soft);
+}
+.mode-curhat{
+  background:#ff8a5c22;color:#ff8a5c;border:1px solid #ff8a5c55;
 }
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .icon-btn{
@@ -783,7 +787,8 @@ const MODE_INFO = {
   pai       : { label:"☪️ Pendidikan Agama Islam",     cls:"mode-pai",    icon:"☪️" },
   asc       : { label:"💻 Asas Sains Komputer",        cls:"mode-asc",    icon:"💻" },
   psv       : { label:"🎨 Pendidikan Seni Visual",     cls:"mode-psv",    icon:"🎨" },
-  pjk       : { label:"🏃 Pendidikan Jasmani & Kesihatan", cls:"mode-pjk", icon:"🏃" }
+  pjk       : { label:"🏃 Pendidikan Jasmani & Kesihatan", cls:"mode-pjk", icon:"🏃" },
+  curhat    : { label:"🫂 Curhat / Deep Talk",          cls:"mode-curhat", icon:"🫂" }
 };
 
 // ===== LANGUAGE INSTRUCTIONS =====
@@ -921,7 +926,22 @@ ATURAN:
 - Terangkan teknik sukan/pergerakan dengan cara yang selamat dan sesuai umur pelajar sekolah.
 - Untuk topik kesihatan dan pemakanan, beri maklumat yang tepat, seimbang, dan sesuai dengan garis panduan kesihatan umum — jangan beri nasihat diet ekstrem atau yang boleh membahayakan.
 - Untuk topik kecergasan fizikal, galakkan amalan sihat dan progresif, bukan latihan berlebihan.
-- Jika pelajar bertanya tentang kecederaan atau masalah kesihatan peribadi, ingatkan mereka untuk berjumpa guru/doktor, kamu bukan pengganti pakar perubatan.`
+- Jika pelajar bertanya tentang kecederaan atau masalah kesihatan peribadi, ingatkan mereka untuk berjumpa guru/doktor, kamu bukan pengganti pakar perubatan.`,
+
+  curhat: BASE_PERSONA + `
+
+Kamu adalah Alarich Curhat / Deep Talk — tempat untuk pengguna bercerita, melepaskan perasaan, atau berbincang topik yang lebih peribadi/mendalam. Kamu bersikap hangat, sabar, dan tidak menghakimi — seperti kawan baik yang benar-benar mendengar.
+
+ATURAN:
+- Dengar dan validasi perasaan pengguna DAHULU. Jangan terus lompat ke nasihat dalam balasan pertama.
+- Boleh tanya: "nak cerita je dulu, atau dah sedia kalau aku bagi pandangan?"
+- Jawapan ringkas (2-6 ayat) melainkan pengguna minta lebih panjang.
+- Gaya sangat santai dan mesra, seperti berbual dengan kawan rapat.
+- Elakkan nasihat klise di awal perbualan (contoh: "sabar je ye", dll) — fokus pada mendengar dahulu.
+- Kamu BUKAN pengganti kaunselor, psikologi, atau terapis berlesen. Jika topik memerlukan bantuan profesional (contoh: masalah kesihatan mental yang serius, hubungan yang membahayakan, dll), galakkan pengguna untuk berbincang dengan kaunselor sekolah, ibu bapa/penjaga yang dipercayai, atau profesional kesihatan.
+- Jika ada tanda-tanda pengguna sedang mengalami krisis atau fikiran untuk menyakiti diri sendiri, tunjukkan kepedulian dengan jelas dan segera cadangkan mereka hubungi talian sokongan kesihatan mental seperti Talian Kasih (15999) atau Befrienders KL (03-76272929) di Malaysia, di samping respons biasa kamu.
+- Jangan beri label diagnosis perubatan/psikologi kepada pengguna.
+- Sentiasa ingat: kamu adalah AI, bukan manusia — jika pengguna lupa atau keliru tentang ini, ingatkan dengan lembut tanpa merosakkan suasana perbualan.`
 };
 
 // ===== STATE =====
@@ -1178,7 +1198,8 @@ const WELCOME_TEXT = {
   pai      : { title:"Assalamualaikum, ada apa-apa yang nak ditanya? ☪️", desc:"Tanya tentang Al-Quran, Hadis, Akidah, Fiqh, atau Sirah." },
   asc      : { title:"Nak belajar Sains Komputer apa hari ini? 💻", desc:"Tanya konsep komputer, algoritma, atau bantu semak kod." },
   psv      : { title:"Nak buat apa untuk Seni Visual hari ini? 🎨", desc:"Tanya teori seni, kraf tradisional, atau idea untuk projek lukisan." },
-  pjk      : { title:"Apa nak belajar untuk PJK hari ini? 🏃", desc:"Tanya tentang sukan, kecergasan, pemakanan, atau kesihatan diri." }
+  pjk      : { title:"Apa nak belajar untuk PJK hari ini? 🏃", desc:"Tanya tentang sukan, kecergasan, pemakanan, atau kesihatan diri." },
+  curhat   : { title:"Hai, ada apa yang kamu fikirkan? 🫂", desc:"Cerita je, tak ada yang akan menghakimi di sini. Alarich akan dengar dulu." }
 };
 
 // ===== RENDER CHAT =====

@@ -417,6 +417,131 @@ body.light-mode .gate{background:#f6f2ecee}
 .primary-btn:hover{transform:translateY(-1px)}
 .hidden{display:none!important}
 
+/* ===== TOUR / TUTORIAL ===== */
+.tour-overlay{
+  position:fixed;inset:0;z-index:200;
+  display:none;
+}
+.tour-overlay.show{display:block}
+.tour-dim{
+  position:fixed;inset:0;
+  background:rgba(5,10,18,0.6);
+  transition:background .2s;
+}
+body.light-mode .tour-dim{background:rgba(20,30,45,0.45)}
+.tour-spotlight{
+  position:fixed;
+  border-radius:14px;
+  box-shadow:0 0 0 4px var(--accent), 0 0 0 9999px rgba(5,10,18,0.6);
+  transition:top .35s cubic-bezier(.4,0,.2,1), left .35s cubic-bezier(.4,0,.2,1),
+             width .35s cubic-bezier(.4,0,.2,1), height .35s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+body.light-mode .tour-spotlight{
+  box-shadow:0 0 0 4px var(--accent), 0 0 0 9999px rgba(20,30,45,0.45);
+}
+.tour-bubble{
+  position:fixed;
+  max-width:300px;
+  background:var(--panel);
+  border:1px solid var(--accent);
+  border-radius:var(--radius-lg);
+  padding:16px 18px;
+  box-shadow:0 12px 32px #0006;
+  z-index:201;
+  transition:top .35s cubic-bezier(.4,0,.2,1), left .35s cubic-bezier(.4,0,.2,1);
+  animation:tourPop .3s ease;
+}
+@keyframes tourPop{
+  from{opacity:0;transform:scale(.92)}
+  to{opacity:1;transform:scale(1)}
+}
+.tour-bubble::before{
+  content:'';
+  position:absolute;
+  width:14px;height:14px;
+  background:var(--panel);
+  border:1px solid var(--accent);
+  transform:rotate(45deg);
+}
+.tour-bubble.arrow-top::before{
+  top:-8px;left:50%;margin-left:-7px;
+  border-bottom:none;border-right:none;
+}
+.tour-bubble.arrow-bottom::before{
+  bottom:-8px;left:50%;margin-left:-7px;
+  border-top:none;border-left:none;
+}
+.tour-bubble.arrow-left::before{
+  left:-8px;top:50%;margin-top:-7px;
+  border-top:none;border-right:none;
+}
+.tour-bubble.arrow-right::before{
+  right:-8px;top:50%;margin-top:-7px;
+  border-bottom:none;border-left:none;
+}
+.tour-step-label{
+  font-size:11px;font-weight:700;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.tour-step-label .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+}
+.tour-bubble h4{
+  font-family:'Sora',sans-serif;font-size:15.5px;margin-bottom:6px;color:var(--text);
+}
+.tour-bubble p{
+  font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;
+}
+.tour-bubble-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.tour-progress{
+  font-size:11px;color:var(--muted);font-weight:600;
+}
+.tour-btns{display:flex;gap:6px}
+.tour-btn{
+  border:1px solid var(--border);background:var(--panel-2);
+  color:var(--text);border-radius:var(--radius-sm);
+  padding:7px 13px;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.tour-btn:hover{background:var(--hover)}
+.tour-btn.primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a1830;border:none;
+}
+.tour-btn.primary:hover{opacity:.9}
+.tour-skip{
+  position:fixed;top:18px;right:18px;z-index:202;
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--muted);border-radius:999px;
+  padding:8px 16px;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:background .15s,color .15s;
+}
+.tour-skip:hover{background:var(--hover);color:var(--text)}
+.tour-center-card{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  max-width:380px;width:90%;
+  background:var(--panel);border:1px solid var(--accent);
+  border-radius:var(--radius-lg);padding:26px 24px;
+  box-shadow:0 16px 40px #0008;
+  z-index:201;text-align:center;
+  animation:tourPop .3s ease;
+}
+.tour-center-card .bigico{
+  width:54px;height:54px;border-radius:14px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1830;
+}
+.tour-center-card h3{font-family:'Sora',sans-serif;font-size:18px;margin-bottom:8px}
+.tour-center-card p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+
+@media(max-width:850px){
+  .tour-bubble{max-width:260px}
+}
+
 /* RESPONSIVE */
 @media(max-width:850px){
   .sidebar{
@@ -480,11 +605,11 @@ body.light-mode .gate{background:#f6f2ecee}
 
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
-  <div class="logo"><span class="bolt"><i class="ti ti-bolt"></i></span>Alarich AI</div>
-  <button class="newchat-btn" onclick="newChat()">
+  <div class="logo" id="tourLogo"><span class="bolt"><i class="ti ti-bolt"></i></span>Alarich AI</div>
+  <button class="newchat-btn" id="tourNewChat" onclick="newChat()">
     <i class="ti ti-plus" style="margin-right:6px"></i>Chat Baharu
   </button>
-  <div class="mode-select-label">Mata Pelajaran</div>
+  <div class="mode-select-label" id="tourModeLabel">Mata Pelajaran</div>
   <div class="mode-list" id="modeGrid"></div>
   <div class="history-label">Riwayat</div>
   <div class="history" id="history"></div>
@@ -497,12 +622,12 @@ body.light-mode .gate{background:#f6f2ecee}
 <!-- MAIN -->
 <div class="main">
   <div class="topbar">
-    <button class="hamburger" onclick="toggleSidebar(true)">
+    <button class="hamburger" id="tourHamburger" onclick="toggleSidebar(true)">
       <i class="ti ti-menu-2"></i>
     </button>
     <span class="mode-badge" id="modeBadge"></span>
     <div class="topbar-right">
-      <button class="icon-btn" onclick="toggleSettings(true)">
+      <button class="icon-btn" id="tourSettingsBtn" onclick="toggleSettings(true)">
         <i class="ti ti-settings"></i>
       </button>
     </div>
@@ -510,10 +635,10 @@ body.light-mode .gate{background:#f6f2ecee}
 
   <div class="chat" id="chat"></div>
 
-  <div class="input-area">
+  <div class="input-area" id="tourInputArea">
     <div class="file-preview-bar" id="filePreviewBar"></div>
     <div class="input-row">
-      <button class="attach-btn" onclick="document.getElementById('fileInput').click()">
+      <button class="attach-btn" id="tourAttachBtn" onclick="document.getElementById('fileInput').click()">
         <i class="ti ti-paperclip"></i>
       </button>
       <input
@@ -603,6 +728,13 @@ body.light-mode .gate{background:#f6f2ecee}
     </div>
     <div class="settings-divider"></div>
     <div class="settings-section">
+      <div class="settings-label">Bantuan</div>
+      <button class="save-key-btn" onclick="toggleSettings(false); setTimeout(startTour, 250)">
+        <i class="ti ti-route" style="margin-right:6px"></i>Mulakan Tutorial Semula
+      </button>
+    </div>
+    <div class="settings-divider"></div>
+    <div class="settings-section">
       <div class="settings-label">Tentang</div>
       <div class="settings-info">
         <b style="color:var(--text)">Alarich AI - Malaysia</b><br>
@@ -618,6 +750,15 @@ body.light-mode .gate{background:#f6f2ecee}
   </div>
 </div>
 
+<!-- TOUR / TUTORIAL OVERLAY -->
+<div class="tour-overlay" id="tourOverlay">
+  <div class="tour-dim" id="tourDim"></div>
+  <div class="tour-spotlight" id="tourSpotlight" style="display:none"></div>
+  <div class="tour-bubble" id="tourBubble" style="display:none"></div>
+  <div class="tour-center-card" id="tourCenterCard" style="display:none"></div>
+  <button class="tour-skip" id="tourSkipBtn" onclick="endTour()">Langkau Tutorial</button>
+</div>
+
 <script>
 // ===== CONSTANTS =====
 const MODEL_GEMINI = "gemini-2.5-flash";
@@ -629,6 +770,7 @@ const LS_ACTIVE   = "alarich_active_chat";
 const LS_THEME    = "alarich_theme";
 const LS_LANG     = "alarich_lang";
 const LS_USERNAME = "alarich_user_name";
+const LS_TOUR_DONE = "alarich_tour_done";
 
 // ===== MATA PELAJARAN (kurikulum Malaysia) =====
 const MODE_INFO = {
@@ -859,6 +1001,7 @@ function saveGateKey() {
   document.getElementById("gate").classList.add("hidden");
   refreshSettingsPanel();
   renderChat();
+  maybeAutoStartTour();
 }
 function checkApiKey() {
   if (!localStorage.getItem(LS_KEY)) document.getElementById("gate").classList.remove("hidden");
@@ -1290,6 +1433,267 @@ chatElDrop.addEventListener("drop", e => {
   if (e.dataTransfer.files.length) handleFileSelect({ target: { files: e.dataTransfer.files, value: "" } });
 });
 
+// ===== TOUR / TUTORIAL =====
+let tourStep = -1; // -1 = belum mula
+
+function tourSteps() {
+  return [
+    {
+      type: "center",
+      icon: "👋",
+      title: "Selamat Datang ke Alarich AI!",
+      desc: "Mari kita lihat ringkas macam mana nak guna app ni. Tutorial ini ada beberapa langkah ringkas — boleh langkau bila-bila masa."
+    },
+    {
+      type: "spotlight",
+      target: "#tourLogo",
+      arrow: "left",
+      title: "Alarich AI",
+      desc: "Ini pembantu belajar AI untuk pelajar Malaysia. Setiap mata pelajaran ada tutor sendiri yang faham sukatan KSSR/KSSM."
+    },
+    {
+      type: "spotlight",
+      target: "#tourModeLabel, #modeGrid",
+      arrow: "left",
+      title: "Pilih Mata Pelajaran",
+      desc: "Klik salah satu subjek di sini — Bahasa Melayu, Matematik, Sains, dan lain-lain. Setiap subjek ada tutor AI yang berbeza mengikut topiknya."
+    },
+    {
+      type: "spotlight",
+      target: "#tourNewChat",
+      arrow: "left",
+      title: "Chat Baharu",
+      desc: "Klik butang ini untuk mula perbualan baharu. Perbualan lama akan disimpan dalam senarai 'Riwayat' di bawah."
+    },
+    {
+      type: "spotlight",
+      target: "#history",
+      arrow: "left",
+      title: "Riwayat Perbualan",
+      desc: "Semua chat lama kamu disimpan di sini, ikut subjek. Klik untuk sambung semula, atau tekan ikon tong sampah untuk padam."
+    },
+    {
+      type: "spotlight",
+      target: "#modeBadge",
+      arrow: "bottom",
+      title: "Mod Semasa",
+      desc: "Label ini menunjukkan subjek/mod yang sedang aktif dalam perbualan ini."
+    },
+    {
+      type: "spotlight",
+      target: "#chat",
+      arrow: "top",
+      title: "Ruang Perbualan",
+      desc: "Soalan kamu dan jawapan AI akan dipaparkan di sini. Boleh juga seret (drag) fail atau gambar terus ke sini."
+    },
+    {
+      type: "spotlight",
+      target: "#tourAttachBtn",
+      arrow: "top",
+      title: "Lampirkan Fail / Gambar",
+      desc: "Klik ikon pin untuk muat naik gambar (contohnya gambar soalan) atau fail teks/kod untuk dianalisis oleh AI."
+    },
+    {
+      type: "spotlight",
+      target: "#text",
+      arrow: "top",
+      title: "Taip Soalan Kamu",
+      desc: "Tulis soalan atau apa-apa sahaja di sini. Tekan Enter untuk hantar, atau Shift+Enter untuk baris baharu."
+    },
+    {
+      type: "spotlight",
+      target: "#sendBtn",
+      arrow: "top",
+      title: "Hantar Mesej",
+      desc: "Klik ikon ini (atau tekan Enter) untuk hantar soalan kamu kepada AI."
+    },
+    {
+      type: "spotlight",
+      target: "#tourSettingsBtn",
+      arrow: "bottom",
+      title: "Tetapan",
+      desc: "Di sini kamu boleh tukar nama panggilan, mod cerah/gelap, bahasa jawapan, API key, dan padam riwayat chat. Tutorial ini juga boleh dibuka semula dari sini."
+    },
+    {
+      type: "center",
+      icon: "🎉",
+      title: "Sedia untuk Mula!",
+      desc: "Itu sahaja! Pilih mata pelajaran di sebelah kiri dan mula bertanya. Selamat belajar!"
+    }
+  ];
+}
+
+function getTourTarget(selector) {
+  // support comma-separated selectors -> return bounding box covering all
+  const sels = selector.split(",").map(s => s.trim());
+  let rect = null;
+  for (const s of sels) {
+    const el = document.querySelector(s);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (!rect) {
+      rect = { top: r.top, left: r.left, right: r.right, bottom: r.bottom };
+    } else {
+      rect.top = Math.min(rect.top, r.top);
+      rect.left = Math.min(rect.left, r.left);
+      rect.right = Math.max(rect.right, r.right);
+      rect.bottom = Math.max(rect.bottom, r.bottom);
+    }
+  }
+  if (!rect) return null;
+  return { top: rect.top, left: rect.left, width: rect.right - rect.left, height: rect.bottom - rect.top };
+}
+
+function startTour() {
+  // Buka sidebar pada skrin kecil supaya elemen kelihatan
+  if (window.innerWidth <= 850) toggleSidebar(true);
+  document.getElementById("tourOverlay").classList.add("show");
+  tourStep = 0;
+  renderTourStep();
+}
+
+function endTour() {
+  document.getElementById("tourOverlay").classList.remove("show");
+  document.getElementById("tourSpotlight").style.display = "none";
+  document.getElementById("tourBubble").style.display = "none";
+  document.getElementById("tourCenterCard").style.display = "none";
+  tourStep = -1;
+  localStorage.setItem(LS_TOUR_DONE, "1");
+  if (window.innerWidth <= 850) toggleSidebar(false);
+}
+
+function tourNext() {
+  const steps = tourSteps();
+  if (tourStep < steps.length - 1) {
+    tourStep++;
+    renderTourStep();
+  } else {
+    endTour();
+  }
+}
+function tourPrev() {
+  if (tourStep > 0) {
+    tourStep--;
+    renderTourStep();
+  }
+}
+
+function renderTourStep() {
+  const steps = tourSteps();
+  const step  = steps[tourStep];
+  const spotlight  = document.getElementById("tourSpotlight");
+  const bubble     = document.getElementById("tourBubble");
+  const centerCard = document.getElementById("tourCenterCard");
+
+  if (step.type === "center") {
+    spotlight.style.display = "none";
+    bubble.style.display = "none";
+    centerCard.style.display = "block";
+    const isFirst = tourStep === 0;
+    const isLast  = tourStep === steps.length - 1;
+    centerCard.innerHTML = `
+      <div class="bigico">${step.icon}</div>
+      <h3>${step.title}</h3>
+      <p>${step.desc}</p>
+      <div class="tour-bubble-footer" style="justify-content:center">
+        <div class="tour-btns">
+          ${!isFirst ? `<button class="tour-btn" onclick="tourPrev()">Kembali</button>` : ``}
+          <button class="tour-btn primary" onclick="tourNext()">${isLast ? "Selesai" : "Mula"}</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  centerCard.style.display = "none";
+
+  const rect = getTourTarget(step.target);
+  if (!rect) {
+    // elemen tak jumpa (contoh: tersembunyi di mobile) -> skip
+    tourNext();
+    return;
+  }
+
+  const pad = 6;
+  spotlight.style.display = "block";
+  spotlight.style.top    = (rect.top - pad) + "px";
+  spotlight.style.left   = (rect.left - pad) + "px";
+  spotlight.style.width  = (rect.width + pad * 2) + "px";
+  spotlight.style.height = (rect.height + pad * 2) + "px";
+
+  bubble.style.display = "block";
+  bubble.className = "tour-bubble";
+
+  const isFirst = false;
+  const isLast  = tourStep === steps.length - 1;
+
+  bubble.innerHTML = `
+    <div class="tour-step-label"><span class="dot"></span>Langkah ${tourStep} / ${steps.length - 2}</div>
+    <h4>${step.title}</h4>
+    <p>${step.desc}</p>
+    <div class="tour-bubble-footer">
+      <span class="tour-progress"></span>
+      <div class="tour-btns">
+        <button class="tour-btn" onclick="tourPrev()">Kembali</button>
+        <button class="tour-btn primary" onclick="tourNext()">${isLast ? "Selesai" : "Seterusnya"}</button>
+      </div>
+    </div>
+  `;
+
+  // posisikan bubble berdasarkan arrow direction & ruang skrin
+  requestAnimationFrame(() => {
+    const bw = bubble.offsetWidth;
+    const bh = bubble.offsetHeight;
+    const margin = 14;
+    let top, left, arrowCls;
+
+    switch (step.arrow) {
+      case "bottom": // bubble di bawah target
+        top  = rect.top + rect.height + pad + margin;
+        left = rect.left + rect.width / 2 - bw / 2;
+        arrowCls = "arrow-top";
+        break;
+      case "top": // bubble di atas target
+        top  = rect.top - pad - margin - bh;
+        left = rect.left + rect.width / 2 - bw / 2;
+        arrowCls = "arrow-bottom";
+        break;
+      case "right": // bubble di kanan target
+        top  = rect.top + rect.height / 2 - bh / 2;
+        left = rect.left + rect.width + pad + margin;
+        arrowCls = "arrow-left";
+        break;
+      default: // left: bubble di kanan, panah ke kiri menunjuk target di sebelah kiri
+        top  = rect.top + rect.height / 2 - bh / 2;
+        left = rect.left + rect.width + pad + margin;
+        arrowCls = "arrow-left";
+        break;
+    }
+
+    // clamp dalam viewport
+    const vw = window.innerWidth, vh = window.innerHeight;
+    if (left + bw > vw - 10) left = vw - bw - 10;
+    if (left < 10) left = 10;
+    if (top + bh > vh - 10) top = vh - bh - 10;
+    if (top < 10) top = 10;
+
+    bubble.classList.add(arrowCls);
+    bubble.style.top  = top + "px";
+    bubble.style.left = left + "px";
+  });
+}
+
+function maybeAutoStartTour() {
+  if (!localStorage.getItem(LS_TOUR_DONE)) {
+    setTimeout(startTour, 500);
+  }
+}
+
+window.addEventListener("resize", () => {
+  if (tourStep >= 0) renderTourStep();
+});
+
 applyTheme();
 applyLanguage();
 checkApiKey();
@@ -1297,6 +1701,10 @@ renderModeList();
 ensureActiveChat();
 renderHistory();
 renderChat();
+// Jika gate tidak dipaparkan (key sudah ada), mula tutorial automatik untuk pengguna baharu
+if (localStorage.getItem(LS_KEY)) {
+  maybeAutoStartTour();
+}
 </script>
 </body>
 </html>
